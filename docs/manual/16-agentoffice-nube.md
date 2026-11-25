@@ -1,8 +1,10 @@
 # 16 · AgentOffice en la nube (Business)
 
+> **Novedad 6.11.0:** la 6.11.0 no cambia la app: reúne y deja documentada la entrega completa del AgentOffice en la nube, con AgentOffice 0.3.32. Resumen de lo que ofrece: activar, dormir y detener el AgentOffice de una organización Business desde su cuenta; tu credencial de IA y tus credenciales de repos git (https) guardadas cifradas; modo gestionado (en Hilvana, el panel «☁ Gestionado por Hilvana cloud» sustituye a instalar y actualizar); pantallas de cuenta y de administración; el AgentOffice se ejecuta como contenedor propio de tu organización y, al activarlo o desactivarlo, el Hilvana de la organización se recrea en unos segundos conservando tus flows. La entrega se ha probado de punta a punta antes de publicarse.
+>
 > **Novedad 6.10.0:** esta versión cierra la entrega completa del AgentOffice en la nube: se activa desde tu cuenta, guarda cifradas tu credencial de IA y tus credenciales de repos git (https), trabaja sobre repos remotos (clona, sube las ramas de las tareas y la fusión aprobada), tiene un panel de administración para el equipo de Hilvana cloud, se duerme solo sin tareas y se detiene si la organización deja de ser Business. Al activarlo o desactivarlo, el Hilvana de tu organización se recrea conservando tus flows.
 
-> Revisado para Hilvana **6.10.0** · Texto de la página de tu cuenta ▸ **🏢 AgentOffice en la nube**. Sin capturas: la página de la cuenta no forma parte de la aplicación local.
+> Revisado para Hilvana **6.11.0** · Texto de la página de tu cuenta ▸ **🏢 AgentOffice en la nube**. Sin capturas: la página de la cuenta no forma parte de la aplicación local.
 
 <a id="que-es"></a>
 ## Qué es y para quién
