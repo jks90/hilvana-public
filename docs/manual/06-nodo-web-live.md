@@ -1,6 +1,6 @@
 # 🌐 06 · El nodo Web y el modo Live
 
-> Revisado para Hilvana **6.11.0** · capturas: [99](assets/hilvana-99-menu-anadir-nodo.png).
+> Revisado para Hilvana **6.12.0** · capturas: [99](assets/hilvana-99-menu-anadir-nodo.png).
 
 El nodo azul muestra una web en el canvas. Tiene dos modos: **Preview** (un iframe de toda la vida) y el **modo Live** 🆕, que es la joya: navegas una web *de verdad* dentro de la cajita y documentas cada paso con un click.
 
@@ -61,3 +61,34 @@ Maximizada, la vista Live se ve a tamaño casi real:
 - Si el modo directo (iframe) es imposible (`X-Frame-Options`/`frame-ancestors`), la tarjeta lo dice **nombrando al host que bloquea** — que tras un redirect puede ser el SSO (p. ej. `*.cloudflareaccess.com`), no tu URL — y ofrece abrir en Live.
 - Desde la **4.8.0** el nodo tiene pestañas **Consola** y **Network**: con la sesión Live abierta ves los `console.*` y errores de la página, y todo su tráfico (método, URL, status, tipo, duración — fallos `net::ERR_*` incluidos). Solo método/URL/status: nunca headers ni cuerpos. Contadores en vivo en las pestañas y botón Limpiar. Perfecto para depurar por qué un paso no hace la llamada que esperabas antes de capturarlo.
 - Si una captura sale sin datos o sin llamadas, revisa el orden del tip de arriba.
+
+
+## Automatización del navegador (6.12.0)
+
+![Nodo Web con pasos, cámara en reverso y siguiente Request completado](assets/hilvana-456-nodo-web-automatizacion.png)
+
+Abre **Automatización del navegador** en el nodo Web, activa **Ejecutar pasos en Run Flow y CLI** y configura el JSON. Pulsa fuera del editor para validarlo. El ▶ ejecuta el recorrido y después sigue las flechas; **Run Flow** respeta las dependencias con nodos Request y SQL. Un nodo posterior puede usar `{{token}}` extraído por el navegador.
+
+```json
+{
+  "timeoutMs": 30000,
+  "captures": [{"urlIncludes": "/api/resultado", "source": "responseBody", "path": "token", "variable": "token"}],
+  "steps": [
+    {"action": "fill", "selector": "#email", "value": "{{email}}"},
+    {"action": "click", "selector": "#continuar"},
+    {"action": "waitResponse", "urlIncludes": "/api/resultado"},
+    {"action": "waitSelector", "selector": "#resultado"},
+    {"action": "extract", "selector": "#resultado", "variable": "texto"}
+  ]
+}
+```
+
+La URL del nodo se abre al empezar. También hay pasos `goto`, `waitUrl`, `permissions` y `camera`. `captures` admite URL/parámetro, cabeceras y cuerpo JSON de petición o respuesta. `extract` lee texto o un atributo del DOM. Los valores anteriores se usan con `{{nombre}}`.
+
+Para cámara, añade `camera: {"initial":"A","clips":{"A":{"url":"https://tu-servidor/frente.mp4","type":"video"},"B":{"url":"https://tu-servidor/reverso.mp4","type":"video"}}}` y cambia con `{"action":"camera","clip":"B"}`. Volver a seleccionar un clip lo reinicia. `type:"image"` mantiene una imagen fija. `camera.triggers` admite `{"urlIncludes":"/pedir-reverso","clip":"B"}` o `{"selector":"#instruccion","textIncludes":"reverso","clip":"B"}`. Los disparadores DOM actúan una vez por documento; el paso explícito espera la carga del clip.
+
+Se mantiene el mismo MediaStream al cambiar de clip. Necesita HTTPS o localhost y medios accesibles con CORS compatible. Es una cámara de canvas en la página, sin audio ni emulación completa de dispositivo físico. Cada nodo abre una sesión limpia, sin heredar cookies del modo Live.
+
+El resultado muestra verde/rojo, paso fallido, consola, errores de página y peticiones, traza de red y captura. El CLI ejecuta la misma configuración en headless: `flow-run --flow mi.flow.json --report`. El informe JSON/Markdown conserva la captura y la traza. En Docker, una web local del PC se indica con `http://host.docker.internal:PUERTO` (no `localhost`, que dentro de Chrome es el contenedor).
+
+[Guía completa y demo](../web-automation.md).

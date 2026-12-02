@@ -56,3 +56,8 @@ Datos y variables: `--var k=v` (sobrescribe variables) · `--env <entorno>` (ent
 Ejecución: `--timeout` (por defecto 180 s) · `--continue-on-error` · `--no-localhost-rewrite` (en Docker `localhost` → `host.docker.internal`) · `--skip-sql-nodes` · `--skip-info-scripts`.
 SQL: `--sql-connections <fichero>` (perfiles; por defecto `flows/sql-connections.json`).
 Salida: `--out` · `--report-root` · `--no-report` (informes en `resumen/`). Exit 1 si algo falla.
+
+
+## Nodos Web automatizados (6.12.0)
+
+`webNodes[].automation` se ejecuta en Chromium headless, en el mismo orden topológico que Request y SQL. Exporta capturas a los nodos siguientes. `--report` incluye captura PNG, pasos, consola y traza de red. Ver [nodo Web](06-nodo-web-live.md). Los nodos Web sin `automation` siguen siendo solo vistas.

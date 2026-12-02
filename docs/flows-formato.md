@@ -249,3 +249,8 @@ Campos opcionales comunes a `nodes[]`, `sqlNodes[]`, `infoNodes[]` y `webNodes[]
   Apunta a entornos de prueba.
 - La forma más cómoda: deja que la IA use el **MCP** ([mcp.md](mcp.md)) y guarde con
   `flow_save` — el JSON sale siempre bien formado.
+
+
+## Automatización de WebNode (6.12.0)
+
+Campo opcional `webNodes[].automation`: `{timeoutMs, steps:[], captures:[], camera:{initial,clips:{},triggers:[]}}`. Participa en Run Flow, cadenas/MCP y CLI. Los nodos sin este campo conservan Preview/Live. `steps` admite `goto`, `click`, `fill`, `waitSelector`, `waitUrl`, `waitResponse`, `permissions`, `extract` y `camera`. `captures` exporta `variable` por `urlIncludes` y `source` (`url`, `requestHeader`, `responseHeader`, `requestBody`, `responseBody`), con `header`, `path` JSON y `query` opcionales. `camera.clips` asocia nombre con `{url,type:"image"|"video"}`; `triggers` usa `clip` con `urlIncludes` o `selector`/`textIncludes`. URLs/valores aceptan `{{variables}}`. Resultados y screenshot son runtime y no forman parte del documento guardado. Guía: `docs/web-automation.md`.
