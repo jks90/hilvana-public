@@ -4,7 +4,7 @@
 >
 > **6.10.0:** esta versión cierra la entrega completa del AgentOffice en la nube: se activa desde tu cuenta, guarda cifradas tu credencial de IA y tus credenciales de repos git (https), trabaja sobre repos remotos (clona, sube las ramas de las tareas y la fusión aprobada), tiene un panel de administración para el equipo de Hilvana cloud, se duerme solo sin tareas y se detiene si la organización deja de ser Business. Al activarlo o desactivarlo, el Hilvana de tu organización se recrea conservando tus flows.
 
-> Revisado para Hilvana **6.12.1** · Texto de la página de tu cuenta ▸ **🏢 AgentOffice en la nube**.
+> Revisado para Hilvana **6.13.0** · Texto de la página de tu cuenta ▸ **🏢 AgentOffice en la nube**.
 
 <a id="que-es"></a>
 ## Qué es y para quién
@@ -73,6 +73,22 @@ Crea siempre un token **solo para esto**, con el mínimo imprescindible y con ca
 3. Fija caducidad y copia el token.
 
 <a id="en-hilvana"></a>
+## Panel de administración (equipo de Hilvana cloud)
+
+Lo ven solo los administradores del servicio, en la página de administración ▸ **🏢 AgentOffice**. El título muestra el cupo: «AgentOffice de las orgs (despiertos 1/2)».
+
+| Columna | Qué indica |
+|---|---|
+| Org | Identificador de la organización |
+| Estado | **despierto** (verde), **dormido** (gris) o **parado** (rojo) |
+| RAM | Memoria que usa si está despierto; «—» si no |
+| Última actividad | Fecha de la última vez que se usó |
+
+Por fila hay tres botones: **Arrancar**, **Parar** y **Borrar**. Borrar pide confirmación porque elimina el contenedor y sus datos (tareas, proyectos, memoria) sin posibilidad de recuperarlos. Si ya hay el máximo de AgentOffice despiertos, Arrancar muestra «Cupo de AgentOffice agotado»: para o duerme otro antes. La acción se pone en cola y el estado cambia cuando el servidor del host la confirma, unos segundos después.
+
+<!-- captura pendiente (HI-621): Cuenta ▸ «🏢 AgentOffice en la nube» y panel admin; la demo aislada no incluye el servidor de cuentas -->
+
+
 ## Qué verás en Hilvana
 
 El Hilvana de tu organización (el que crea el cloud) muestra en el panel de agentes **☁ Gestionado por Hilvana cloud**: no hay botones de instalar ni actualizar, porque se gestiona desde la cuenta. Si ese Hilvana no tiene plan Business, aparece «Los agentes gestionados son una función Business» con el botón **Ir a mi cuenta**.
