@@ -4,7 +4,7 @@
     {
       "id": "next",
       "name": "Usar valor del navegador",
-      "curl": "curl \"http://127.0.0.1:4178/api/value?capturado={{token}}\"",
+      "curl": "curl \"{{demo}}/api/value?capturado={{token}}\"",
       "position": {
         "x": 650,
         "y": 100

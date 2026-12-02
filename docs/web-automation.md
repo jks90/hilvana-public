@@ -1,4 +1,4 @@
-# Automatización del nodo Web — Hilvana 6.12.0
+# Automatización del nodo Web — Hilvana 6.12.1
 
 En el nodo Web abre **Automatización del navegador**, activa la casilla y edita el JSON. Se guarda en `webNodes[].automation`. Los nodos sin esta configuración mantienen la previsualización y el modo Live existentes.
 
@@ -35,3 +35,5 @@ npm run build
 ```
 
 La prueba usa exclusivamente un servidor efímero en localhost y Chromium real. Verifica formularios, interpolación, JSON/cabeceras/cuerpo de petición/URL/DOM, cámara y cambio de clip, captura de pantalla, timeout y error de acción. Incluye vídeos MP4 y un cambio automático por texto. El E2E `node scripts/web-automation-e2e.mjs` comprueba la interfaz, MCP y persistencia. No valida un proveedor externo ni todos los formatos de vídeo.
+
+Versión recomendada: **6.12.1**, que conserva también el entorno en cadenas iniciadas desde Web.
