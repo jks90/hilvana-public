@@ -4,6 +4,8 @@ Documento para el admin del cloud. Qué variables gobiernan los AgentOffice por 
 
 > **Versión 6.11.0 (HI-596):** esta guía aplica a la entrega completa del AgentOffice en la nube con AgentOffice 0.3.32 (Hilvana 6.11.0 no cambia la app); lo que ve el cliente está en `docs/manual/16-agentoffice-nube.md`.
 
+> **Versión 6.13.0 (HI-620):** la §8 reúne por épica (HI-498, 506, 508, 509, 510, 529) qué ve y qué opera cada parte; no cambia la app.
+
 > Esta guía solo describe; no ejecuta nada. Los comandos son para el VPS (`ssh` del admin) y para nadie más. Nunca pegues valores reales de claves en tickets, chats ni logs.
 
 ## 1. Variables
@@ -176,3 +178,16 @@ La imagen del AO que fija `ORG_AO_IMAGE` debe ser la 0.3.32 para que los cliente
 3. **Repos y credenciales git:** repos https con su token por host (`POST /api/orgs/:slug/ao/repos`); el AO los usa con un credential helper limitado a `/data`.
 4. **Dormir:** sin tareas `doing` el AO se duerme solo y despierta al hacer falta; el volumen se conserva.
 5. **Parar y purgar:** si la org deja Business o se desactiva, el AO se para; a los 30 días se purga `/data`.
+
+## 8. Referencia por épica (6.13.0 · HI-620)
+
+Resumen de lo que ya recogen el repo Hilvana (`CLAUDE.md` y `docs/arquitectura-detallada.md` § 6.13.0) y las secciones anteriores; no añade comportamiento nuevo.
+
+| Épica | Qué es | Dónde mirar |
+|---|---|---|
+| HI-498 | Orquestador por organización: contenedor `hilvana-ao-<slug>` con `ORG_AO_IMAGE`, `AO_CLOUD_*` y `AO_SECRETS_KEY`; duerme sin tareas `doing`, para al dejar Business y purga a los 30 días | §1, §3, §4 |
+| HI-506 | AgentOffice en modo cloud (`AO_MODE=cloud`): IA por token (`AO_AI_ENV_FILE`) y repos https con credenciales (`AO_GIT_SECRETS_DIR`), todo limitado a `/data` | §7 |
+| HI-508 | El Hilvana de la org usa el AO gestionado (`AGENTOFFICE_MANAGED`, `AGENTOFFICE_URL`, `AGENTOFFICE_TOKEN`): sin instalar ni actualizar (409 `managed-cloud`; 402 `business-required` si no es Business) | cap. 16 del manual |
+| HI-509 | Pantallas: Cuenta ▸ «🏢 AgentOffice en la nube» (activar, desactivar, credenciales, estado) y panel de administración | §7, cap. 16 |
+| HI-510 | e2e local `node scripts/e2e-agentoffice-cloud.mjs [--only <fase>] [--keep] [--with-hilvana]`, desde el repo `hilvana-accounts`, con imágenes de prueba y motor simulado; no toca producción | README de accounts |
+| HI-529 | Docker lo ejecuta el orquestador del host (cola `ao_ops`, confirmación en `POST /api/admin/agentoffice/<slug>/result`) y se recrea el Hilvana de la org | §5 |
