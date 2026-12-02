@@ -1,6 +1,6 @@
 # 🌐 06 · El nodo Web y el modo Live
 
-> Revisado para Hilvana **6.12.0** · capturas: [99](assets/hilvana-99-menu-anadir-nodo.png).
+> Revisado para Hilvana **6.12.1** · capturas: [99](assets/hilvana-99-menu-anadir-nodo.png).
 
 El nodo azul muestra una web en el canvas. Tiene dos modos: **Preview** (un iframe de toda la vida) y el **modo Live** 🆕, que es la joya: navegas una web *de verdad* dentro de la cajita y documentas cada paso con un click.
 
@@ -64,6 +64,8 @@ Maximizada, la vista Live se ve a tamaño casi real:
 
 
 ## Automatización del navegador (6.12.0)
+
+> **6.12.1:** las variables de entorno del flow se conservan ahora cuando una cadena empieza en un nodo Web con automatización (por ejemplo Web → Request): el Request recibe las `{{variables}}` de entorno igual que si la cadena empezara en él.
 
 ![Nodo Web con pasos, cámara en reverso y siguiente Request completado](assets/hilvana-456-nodo-web-automatizacion.png)
 

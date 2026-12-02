@@ -1,6 +1,6 @@
 # 🐳 11 · Docker y despliegue
 
-> Revisado para Hilvana **6.9.1** · capturas: [117](assets/hilvana-117-config-actualizaciones.png).
+> Revisado para Hilvana **6.12.1** · capturas: [117](assets/hilvana-117-config-actualizaciones.png).
 
 ## Ejecutar
 
