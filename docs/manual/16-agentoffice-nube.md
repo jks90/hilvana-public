@@ -86,7 +86,7 @@ Lo ven solo los administradores del servicio, en la página de administración �
 
 Por fila hay tres botones: **Arrancar**, **Parar** y **Borrar**. Borrar pide confirmación porque elimina el contenedor y sus datos (tareas, proyectos, memoria) sin posibilidad de recuperarlos. Si ya hay el máximo de AgentOffice despiertos, Arrancar muestra «Cupo de AgentOffice agotado»: para o duerme otro antes. La acción se pone en cola y el estado cambia cuando el servidor del host la confirma, unos segundos después.
 
-<!-- captura pendiente (HI-621): Cuenta ▸ «🏢 AgentOffice en la nube» y panel admin; la demo aislada no incluye el servidor de cuentas -->
+<!-- captura pendiente: Cuenta ▸ «🏢 AgentOffice en la nube» y panel admin; la demo aislada no incluye el servidor de cuentas -->
 
 
 ## Qué verás en Hilvana
