@@ -4,7 +4,7 @@ Documento para el admin del cloud. Qué variables gobiernan los AgentOffice por 
 
 > **Versión 6.11.0 (HI-596):** esta guía aplica a la entrega completa del AgentOffice en la nube con AgentOffice 0.3.32 (Hilvana 6.11.0 no cambia la app); lo que ve el cliente está en `docs/manual/16-agentoffice-nube.md`.
 
-> **Versión 6.13.0 (HI-620):** la §8 reúne por épica (HI-498, 506, 508, 509, 510, 529) qué ve y qué opera cada parte; no cambia la app.
+> **Versión 6.13.0 (HI-620, HI-630; variables contrastadas con el código de accounts):** la §8 reúne por épica (HI-498, 506, 508, 509, 510, 529) qué ve y qué opera cada parte; no cambia la app.
 
 > Esta guía solo describe; no ejecuta nada. Los comandos son para el VPS (`ssh` del admin) y para nadie más. Nunca pegues valores reales de claves en tickets, chats ni logs.
 
@@ -159,7 +159,7 @@ dmesg -T | grep -i 'out of memory' | tail                                       
 
 ## 5. Ejecución en el host y recreación del Hilvana (6.11.0 · HI-596)
 
-El servidor `hilvana-accounts` **no habla con Docker**: cada operación (crear, despertar, parar, borrar) se encola en la tabla `ao_ops` y la ejecuta el **orquestador del host** (`scripts/orchestrator.mjs`, servicio aparte; sondea cada `ORCHESTRATE_EVERY_MS`, 15 s por defecto, contra `FLOW_ACCOUNTS_URL`).
+El servidor `hilvana-accounts` **no habla con Docker**: cada operación (crear, despertar, parar, borrar) se encola en la tabla `ao_ops` y la ejecuta el **orquestador del host** (`scripts/orchestrator.mjs`, servicio aparte; sondea cada `ORCHESTRATE_EVERY_MS`, 15 s por defecto, contra `FLOW_ACCOUNTS_URL`; con `ORCHESTRATE_ONCE` hace una sola pasada y termina).
 
 - **Token del AO:** el orquestador lo pide con `GET /api/admin/agentoffice/<slug>/token`, que solo responde a llamadas desde el propio host (`127.0.0.1` o `AO_HOST_CALLER_IPS`; 403 en otro caso) y no se cachea. Se entrega al contenedor por entorno.
 - **Confirmación:** al terminar, el orquestador llama a `POST /api/admin/agentoffice/<slug>/result` con `{status, message}`. El estado de la página de cuenta solo cambia con esta confirmación; repetirla no duplica nada.
