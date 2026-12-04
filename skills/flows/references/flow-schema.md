@@ -134,7 +134,7 @@ No se ejecutan (el CLI los ignora); documentan el flow dentro del canvas.
 { "id": "<uuid-v4>", "name": "Panel admin", "url": "{{apiBase}}/admin", "position": { "x": 60, "y": 600 }, "collapsed": false, "status": "idle" }
 ```
 
-Solo en la web (el CLI lo ignora). Por MCP: `node_add_web`. Útil para dejar a mano la web que
+Sin `automation`, solo en la web (el CLI lo ignora). Por MCP: `node_add_web`. Útil para dejar a mano la web que
 consume la API que prueba el flow.
 
 ## Enlaces entre flows en las notas (desde la 4.25.0)
@@ -276,3 +276,8 @@ node cli/run-flow.js --flow flows/x.flow.json --report-root /tmp/resumen
   `--skip-sql-nodes`, `--no-localhost-rewrite`, `--sql-connections <fichero>`.
 - Desde el contenedor, `localhost` en los curl se reescribe a `host.docker.internal`
   (apaga con `--no-localhost-rewrite` o `FLOW_REWRITE_LOCALHOST=false`).
+
+
+## Automatización de WebNode (6.12.0)
+
+Campo opcional `webNodes[].automation`: `{timeoutMs, steps:[], captures:[], camera:{initial,clips:{},triggers:[]}}`. Participa en Run Flow, cadenas/MCP y CLI. Los nodos sin este campo conservan Preview/Live. `steps` admite `goto`, `click`, `fill`, `waitSelector`, `waitUrl`, `waitResponse`, `permissions`, `extract` y `camera`. `captures` exporta `variable` por `urlIncludes` y `source` (`url`, `requestHeader`, `responseHeader`, `requestBody`, `responseBody`), con `header`, `path` JSON y `query` opcionales. `camera.clips` asocia nombre con `{url,type:"image"|"video"}`; `triggers` usa `clip` con `urlIncludes` o `selector`/`textIncludes`. URLs/valores aceptan `{{variables}}`. Resultados y screenshot son runtime y no forman parte del documento guardado. Guía: `docs/web-automation.md`.

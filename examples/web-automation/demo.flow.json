@@ -1,0 +1,106 @@
+{
+  "name": "Navegador con cámara controlable — demo local",
+  "nodes": [
+    {
+      "id": "next",
+      "name": "Usar valor del navegador",
+      "curl": "curl \"{{demo}}/api/value?capturado={{token}}\"",
+      "position": {
+        "x": 650,
+        "y": 100
+      },
+      "status": "idle",
+      "extractions": []
+    }
+  ],
+  "sqlNodes": [],
+  "infoNodes": [],
+  "envVariables": {
+    "demo": "http://127.0.0.1:4178",
+    "email": "demo@example.test"
+  },
+  "webNodes": [
+    {
+      "id": "browser",
+      "name": "Recorrido con cámara",
+      "url": "{{demo}}",
+      "position": {
+        "x": 50,
+        "y": 100
+      },
+      "status": "idle",
+      "collapsed": false,
+      "automation": {
+        "timeoutMs": 15000,
+        "camera": {
+          "initial": "frente",
+          "clips": {
+            "frente": {
+              "type": "image",
+              "url": "{{demo}}/front.svg"
+            },
+            "reverso": {
+              "type": "image",
+              "url": "{{demo}}/back.svg"
+            }
+          },
+          "triggers": [
+            {
+              "selector": "#stage",
+              "textIncludes": "reverso",
+              "clip": "reverso"
+            }
+          ]
+        },
+        "captures": [
+          {
+            "variable": "token",
+            "urlIncludes": "/api/value",
+            "source": "responseBody",
+            "path": "value"
+          }
+        ],
+        "steps": [
+          {
+            "action": "fill",
+            "selector": "#email",
+            "value": "{{email}}"
+          },
+          {
+            "action": "click",
+            "selector": "#start"
+          },
+          {
+            "action": "waitResponse",
+            "urlIncludes": "/api/value"
+          },
+          {
+            "action": "waitSelector",
+            "selector": "#value:not(:empty)"
+          },
+          {
+            "action": "click",
+            "selector": "#back"
+          },
+          {
+            "action": "camera",
+            "clip": "reverso"
+          },
+          {
+            "action": "extract",
+            "selector": "#value",
+            "variable": "domValue"
+          }
+        ]
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "browser-next",
+      "sourceId": "browser",
+      "targetId": "next",
+      "behavior": "next"
+    }
+  ]
+}

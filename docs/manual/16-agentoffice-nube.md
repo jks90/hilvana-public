@@ -1,10 +1,10 @@
 # 16 · AgentOffice en la nube (Business)
 
-> **Novedad 6.11.0:** la 6.11.0 no cambia la app: reúne y deja documentada la entrega completa del AgentOffice en la nube, con AgentOffice 0.3.32. Resumen de lo que ofrece: activar, dormir y detener el AgentOffice de una organización Business desde su cuenta; tu credencial de IA y tus credenciales de repos git (https) guardadas cifradas; modo gestionado (en Hilvana, el panel «☁ Gestionado por Hilvana cloud» sustituye a instalar y actualizar); pantallas de cuenta y de administración; el AgentOffice se ejecuta como contenedor propio de tu organización y, al activarlo o desactivarlo, el Hilvana de la organización se recrea en unos segundos conservando tus flows. La entrega se ha probado de punta a punta antes de publicarse.
+> **Novedad 6.11.0:** la app no cambia; el AgentOffice en la nube pasa a la **0.3.32**, que añade la **puerta de entrega** (ver [Cuándo una tarea se considera hecha](#puerta-de-entrega)), y el capítulo reúne la entrega completa: activar, dormir y detener el AgentOffice de la organización; IA con tu token y repos remotos con credenciales cifradas; modo gestionado; pantallas de cuenta y de administración; y contenedor propio ejecutado en el servidor, con recreación del Hilvana de la organización al activarlo o desactivarlo.
 >
-> **Novedad 6.10.0:** esta versión cierra la entrega completa del AgentOffice en la nube: se activa desde tu cuenta, guarda cifradas tu credencial de IA y tus credenciales de repos git (https), trabaja sobre repos remotos (clona, sube las ramas de las tareas y la fusión aprobada), tiene un panel de administración para el equipo de Hilvana cloud, se duerme solo sin tareas y se detiene si la organización deja de ser Business. Al activarlo o desactivarlo, el Hilvana de tu organización se recrea conservando tus flows.
+> **6.10.0:** esta versión cierra la entrega completa del AgentOffice en la nube: se activa desde tu cuenta, guarda cifradas tu credencial de IA y tus credenciales de repos git (https), trabaja sobre repos remotos (clona, sube las ramas de las tareas y la fusión aprobada), tiene un panel de administración para el equipo de Hilvana cloud, se duerme solo sin tareas y se detiene si la organización deja de ser Business. Al activarlo o desactivarlo, el Hilvana de tu organización se recrea conservando tus flows.
 
-> Revisado para Hilvana **6.11.0** · Texto de la página de tu cuenta ▸ **🏢 AgentOffice en la nube**.
+> Revisado para Hilvana **6.13.0** · Texto de la página de tu cuenta ▸ **🏢 AgentOffice en la nube**.
 
 <a id="que-es"></a>
 ## Qué es y para quién
@@ -85,12 +85,39 @@ Crea siempre un token **solo para esto**, con el mínimo imprescindible y con ca
 3. Fija caducidad y copia el token.
 
 <a id="en-hilvana"></a>
+## Panel de administración (equipo de Hilvana cloud)
+
+Lo ven solo los administradores del servicio, en la página de administración ▸ **🏢 AgentOffice**. El título muestra el cupo: «AgentOffice de las orgs (despiertos 1/2)».
+
+| Columna | Qué indica |
+|---|---|
+| Org | Identificador de la organización |
+| Estado | **despierto** (verde), **dormido** (gris) o **parado** (rojo) |
+| RAM | Memoria que usa si está despierto; «—» si no |
+| Última actividad | Fecha de la última vez que se usó |
+
+Por fila hay tres botones: **Arrancar**, **Parar** y **Borrar**. Borrar pide confirmación porque elimina el contenedor y sus datos (tareas, proyectos, memoria) sin posibilidad de recuperarlos. Si ya hay el máximo de AgentOffice despiertos, Arrancar muestra «Cupo de AgentOffice agotado»: para o duerme otro antes. La acción se pone en cola y el estado cambia cuando el servidor del host la confirma, unos segundos después.
+
+<!-- captura pendiente (HI-621): Cuenta ▸ «🏢 AgentOffice en la nube» y panel admin; la demo aislada no incluye el servidor de cuentas -->
+
+
 ## Qué verás en Hilvana
 
 El Hilvana de tu organización (el que crea el cloud) muestra en el panel de agentes **☁ Gestionado por Hilvana cloud**: no hay botones de instalar ni actualizar, porque se gestiona desde la cuenta. Si ese Hilvana no tiene plan Business, aparece «Los agentes gestionados son una función Business» con el botón **Ir a mi cuenta**.
 
+<a id="puerta-de-entrega"></a>
+## Cuándo una tarea se considera hecha (AgentOffice 0.3.32)
+
+- Una tarea de código que termina **sin cambios ni resumen** no pasa a Revisión a la primera: vuelve una vez a **Por hacer**; si la segunda vez ocurre lo mismo, llega a **Revisión** marcada como «No está hecha».
+- Al cerrar, el agente declara una de tres entregas: **`ENTREGA: COMPLETA`**, **`ENTREGA: PARCIAL`** o **`ENTREGA: NO HECHA`**. Una entrega PARCIAL o NO HECHA **nunca se aprueba sola**: espera tu decisión en Revisión.
+- El revisor automático es más estricto, y los agentes nuevos usan de serie la escalera de modelos sonnet → opus.
+
 <a id="errores"></a>
 ## Errores típicos
+
+- **«AgentOffice lo gestiona el cloud: no se instala, actualiza ni desinstala desde aquí» (error 409).** Aparece en el Hilvana de tu organización cuando intentas instalar, actualizar o desinstalar el AgentOffice desde el panel de agentes. No es un fallo: en una organización con AgentOffice en la nube esas acciones no existen en la app, porque el servicio lo mantiene por ti. Para encenderlo o apagarlo usa el interruptor de **🏢 AgentOffice en la nube** en tu cuenta.
+- **«Los agentes gestionados por el cloud son del plan Business: sube tu organización a Business para usarlos» (error 402).** Tu Hilvana está conectado al AgentOffice del cloud, pero la organización ya no tiene un plan Business vigente (lo dejaste o caducó). El aviso trae un enlace a tu cuenta: renueva o mejora el plan allí y vuelve a activar el AgentOffice. Mientras tanto el AgentOffice permanece parado y sus datos se conservan 30 días.
+- **Se duerme solo.** Tras 30 minutos sin actividad y sin tareas en curso, el AgentOffice se duerme y despierta cuando lo vuelves a usar; no pierdes nada. Si lo desactivas o la organización deja Business, se detiene y, pasados 30 días sin reactivarlo, se purgan sus datos (clones de repos, tareas y credenciales).
 
 - **La organización no es Business vigente**: no se puede activar; mejora el plan o renueva.
 - **Cupo de AgentOffice despiertos alcanzado**: el servicio tiene un límite global de oficinas despiertas a la vez; reintenta más tarde.

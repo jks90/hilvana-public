@@ -18,7 +18,7 @@ cat resumen/*/report.md     # el report queda en tu máquina
 ```
 
 - Usa rutas **relativas** al directorio desde el que lo lanzas (es lo que se monta).
-- Cambia de versión con `FLOW_IMAGE=juankanh/hilvana:6.10.0 flow-run …`.
+- Cambia de versión con `FLOW_IMAGE=juankanh/hilvana:6.12.1 flow-run …`.
 - Los curl a `http://localhost:PUERTO` llegan a **tu máquina** automáticamente.
 
 ## Dentro del contenedor que ya corre
@@ -145,3 +145,6 @@ npm run flow:explore -- https://mi-web.com --manual --filter /api/
 
 > Necesita un **Chrome/Chromium local** (usa `puppeteer-core`), por lo que se ejecuta desde el
 > código fuente, no desde la imagen. Guía completa: [manual/07-flow-explore.md](manual/07-flow-explore.md).
+
+
+Desde **6.12.0** el CLI ejecuta nodos Web con `automation`; admite pasos, cámara con clips y capturas de red/DOM a variables. Usa Chromium dentro de la imagen y añade resultados al informe. [Guía](web-automation.md).
