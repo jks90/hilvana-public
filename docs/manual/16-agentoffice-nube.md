@@ -93,6 +93,19 @@ Por fila hay tres botones: **Arrancar**, **Parar** y **Borrar**. Borrar pide con
 
 El Hilvana de tu organización (el que crea el cloud) muestra en el panel de agentes **☁ Gestionado por Hilvana cloud**: no hay botones de instalar ni actualizar, porque se gestiona desde la cuenta. Si ese Hilvana no tiene plan Business, aparece «Los agentes gestionados son una función Business» con el botón **Ir a mi cuenta**.
 
+<a id="estados-usuario"></a>
+## Qué ves cuando duerme, se para o se purga
+
+En la página de tu cuenta ▸ **🏢 AgentOffice en la nube** el estado se actualiza solo cada 10 segundos:
+
+| Lo que ves | Qué ha pasado | Qué hacer |
+|---|---|---|
+| 🌙 **dormido** | Llevaba 30 minutos sin actividad y sin tareas en curso. Tus repos, tareas y credenciales siguen guardados. | Nada: despierta cuando lo vuelves a usar. |
+| ⚫ **parado** | Lo desactivaste tú, o la organización dejó de ser Business o caducó. Los datos se conservan **30 días**. | Vuelve a activar el interruptor (si ya eres Business) y sigue donde lo dejaste. |
+| ⚫ **parado** y sin datos | Pasaron los 30 días sin reactivarlo y se **purgó**: se borran los clones de repos, las tareas y las credenciales guardadas. | Actívalo de nuevo y vuelve a añadir tu credencial de IA y tus repos. |
+
+Un AgentOffice con una tarea en curso nunca se duerme. Los avisos 409 («lo gestiona el cloud») y 402 («plan Business») que puedes ver en el Hilvana de tu organización se explican en [Errores típicos](#errores).
+
 <a id="puerta-de-entrega"></a>
 ## Cuándo una tarea se considera hecha (AgentOffice 0.3.32)
 
