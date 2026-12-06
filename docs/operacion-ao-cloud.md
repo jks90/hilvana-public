@@ -190,4 +190,7 @@ Resumen de lo que ya recogen el repo Hilvana (`CLAUDE.md` y `docs/arquitectura-d
 | HI-508 | El Hilvana de la org usa el AO gestionado (`AGENTOFFICE_MANAGED`, `AGENTOFFICE_URL`, `AGENTOFFICE_TOKEN`): sin instalar ni actualizar (409 `managed-cloud`; 402 `business-required` si no es Business) | cap. 16 del manual |
 | HI-509 | Pantallas: Cuenta ▸ «🏢 AgentOffice en la nube» (activar, desactivar, credenciales, estado) y panel de administración | §7, cap. 16 |
 | HI-510 | e2e local `node scripts/e2e-agentoffice-cloud.mjs [--only <fase>] [--keep] [--with-hilvana]`, desde el repo `hilvana-accounts`, con imágenes de prueba y motor simulado; no toca producción | README de accounts |
+| HI-511 | Esta guía y el cap. 16 del manual (`manual/16-agentoffice-nube.md`) | §1–§8 |
 | HI-529 | Docker lo ejecuta el orquestador del host (cola `ao_ops`, confirmación en `POST /api/admin/agentoffice/<slug>/result`) y se recrea el Hilvana de la org | §5 |
+
+6.13.0 incluye lo de 6.10.0 y 6.11.0 (HI-559/563) y AgentOffice 0.3.32 (§6). Revisado en HI-659.
