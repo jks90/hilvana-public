@@ -5,6 +5,12 @@
 > **6.10.0:** esta versión cierra la entrega completa del AgentOffice en la nube: se activa desde tu cuenta, guarda cifradas tu credencial de IA y tus credenciales de repos git (https), trabaja sobre repos remotos (clona, sube las ramas de las tareas y la fusión aprobada), tiene un panel de administración para el equipo de Hilvana cloud, se duerme solo sin tareas y se detiene si la organización deja de ser Business. Al activarlo o desactivarlo, el Hilvana de tu organización se recrea conservando tus flows.
 
 > Revisado para Hilvana **6.13.0** · Texto de la página de tu cuenta ▸ **🏢 AgentOffice en la nube**.
+>
+> **En 6.13.0 el capítulo cubre todo el AgentOffice en la nube:** activarlo desde Cuenta (solo Business), IA con tu token y repos remotos con credenciales cifradas, pantalla de administración, dormir sin tareas en curso y purga a los 30 días, y los avisos 409 (`managed-cloud`) y 402 (`business-required`).
+
+<!-- HI-669 · épicas del AgentOffice en la nube documentadas aquí: HI-498, HI-506, HI-508, HI-509, HI-510, HI-511, HI-529 -->
+<!-- Capturas: las pantallas de cuenta y de administración requieren el servidor de cuentas, que el entorno de demo (scripts/manual-capture-env.mjs) no incluye; no se añaden capturas nuevas ni se tocan las existentes. -->
+
 
 <a id="que-es"></a>
 ## Qué es y para quién
@@ -13,6 +19,18 @@ Con el plan **Business**, tu organización puede tener un **AgentOffice alojado 
 
 - Solo para **organizaciones Business** (incluida una cortesía Business vigente y sin caducar).
 - Solo lo gestionan el **propietario (owner)** y los **administradores (admin)** de la organización; el resto de miembros no ve la sección.
+
+## Qué incluye la entrega completa (6.11.0)
+
+| Área | Qué significa para ti |
+|---|---|
+| **Una instancia por organización Business** | Cada organización tiene su propio AgentOffice: se **activa**, se **duerme** solo sin tareas y se **detiene** si la organización deja de ser Business. |
+| **IA con tu token** | Pegas tu credencial de IA en la cuenta; se guarda cifrada y el AgentOffice la usa para trabajar. |
+| **Repos remotos con credenciales** | Añades repos git por https con un token de permisos mínimos; el AgentOffice clona, trabaja en ramas por tarea y sube la fusión que apruebas. |
+| **Modo gestionado** | En el Hilvana de tu organización, el panel de agentes muestra «☁ Gestionado por Hilvana cloud»: sin instalar ni actualizar. |
+| **Pantallas de cuenta y de administración** | La página «🏢 AgentOffice en la nube» de tu cuenta (para owner y admin) y un panel de administración para el equipo de Hilvana cloud. |
+| **Contenedor propio en el servidor** | El AgentOffice corre en un contenedor dedicado a tu organización, con sus límites (ver «Límites»). Al activarlo o desactivarlo, el Hilvana de tu organización se **recrea** en unos segundos y tus flows siguen intactos. |
+| **Probado de punta a punta** | El ciclo completo (activar, trabajar, dormir, detener y borrar) se prueba antes de cada publicación. |
 
 <a id="requisitos"></a>
 ## Requisitos
@@ -86,12 +104,25 @@ Lo ven solo los administradores del servicio, en la página de administración �
 
 Por fila hay tres botones: **Arrancar**, **Parar** y **Borrar**. Borrar pide confirmación porque elimina el contenedor y sus datos (tareas, proyectos, memoria) sin posibilidad de recuperarlos. Si ya hay el máximo de AgentOffice despiertos, Arrancar muestra «Cupo de AgentOffice agotado»: para o duerme otro antes. La acción se pone en cola y el estado cambia cuando el servidor del host la confirma, unos segundos después.
 
-<!-- captura pendiente (HI-621): Cuenta ▸ «🏢 AgentOffice en la nube» y panel admin; la demo aislada no incluye el servidor de cuentas -->
+<!-- captura pendiente: Cuenta ▸ «🏢 AgentOffice en la nube» y panel admin; la demo aislada no incluye el servidor de cuentas -->
 
 
 ## Qué verás en Hilvana
 
 El Hilvana de tu organización (el que crea el cloud) muestra en el panel de agentes **☁ Gestionado por Hilvana cloud**: no hay botones de instalar ni actualizar, porque se gestiona desde la cuenta. Si ese Hilvana no tiene plan Business, aparece «Los agentes gestionados son una función Business» con el botón **Ir a mi cuenta**.
+
+<a id="estados-usuario"></a>
+## Qué ves cuando duerme, se para o se purga
+
+En la página de tu cuenta ▸ **🏢 AgentOffice en la nube** el estado se actualiza solo cada 10 segundos:
+
+| Lo que ves | Qué ha pasado | Qué hacer |
+|---|---|---|
+| 🌙 **dormido** | Llevaba 30 minutos sin actividad y sin tareas en curso. Tus repos, tareas y credenciales siguen guardados. | Nada: despierta cuando lo vuelves a usar. |
+| ⚫ **parado** | Lo desactivaste tú, o la organización dejó de ser Business o caducó. Los datos se conservan **30 días**. | Vuelve a activar el interruptor (si ya eres Business) y sigue donde lo dejaste. |
+| ⚫ **parado** y sin datos | Pasaron los 30 días sin reactivarlo y se **purgó**: se borran los clones de repos, las tareas y las credenciales guardadas. | Actívalo de nuevo y vuelve a añadir tu credencial de IA y tus repos. |
+
+Un AgentOffice con una tarea en curso nunca se duerme. Los avisos 409 («lo gestiona el cloud») y 402 («plan Business») que puedes ver en el Hilvana de tu organización se explican en [Errores típicos](#errores).
 
 <a id="puerta-de-entrega"></a>
 ## Cuándo una tarea se considera hecha (AgentOffice 0.3.32)
