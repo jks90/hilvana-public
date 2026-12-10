@@ -194,3 +194,7 @@ Resumen de lo que ya recogen el repo Hilvana (`CLAUDE.md` y `docs/arquitectura-d
 | HI-529 | Docker lo ejecuta el orquestador del host (cola `ao_ops`, confirmación en `POST /api/admin/agentoffice/<slug>/result`) y se recrea el Hilvana de la org | §5 |
 
 6.13.0 incluye lo de 6.10.0 y 6.11.0 (HI-559/563) y AgentOffice 0.3.32 (§6). Revisado en HI-659 y HI-668 (variables `AO_CLOUD_*`, `ORG_AO_IMAGE`, `AO_SECRETS_KEY` y `AGENTOFFICE_MANAGED/URL/TOKEN` coherentes con § 6.13.0 de Hilvana).
+
+Revisado en HI-688 (cap. 16 y esta guía alineados con 6.13.0 y HI-529).
+
+**Pendiente del usuario: tarea «Publicar manual 6.13.0» (no se ha publicado nada).**
