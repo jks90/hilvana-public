@@ -20,6 +20,18 @@ Con el plan **Business**, tu organización puede tener un **AgentOffice alojado 
 - Solo para **organizaciones Business** (incluida una cortesía Business vigente y sin caducar).
 - Solo lo gestionan el **propietario (owner)** y los **administradores (admin)** de la organización; el resto de miembros no ve la sección.
 
+## Qué incluye la entrega completa (6.11.0)
+
+| Área | Qué significa para ti |
+|---|---|
+| **Una instancia por organización Business** | Cada organización tiene su propio AgentOffice: se **activa**, se **duerme** solo sin tareas y se **detiene** si la organización deja de ser Business. |
+| **IA con tu token** | Pegas tu credencial de IA en la cuenta; se guarda cifrada y el AgentOffice la usa para trabajar. |
+| **Repos remotos con credenciales** | Añades repos git por https con un token de permisos mínimos; el AgentOffice clona, trabaja en ramas por tarea y sube la fusión que apruebas. |
+| **Modo gestionado** | En el Hilvana de tu organización, el panel de agentes muestra «☁ Gestionado por Hilvana cloud»: sin instalar ni actualizar. |
+| **Pantallas de cuenta y de administración** | La página «🏢 AgentOffice en la nube» de tu cuenta (para owner y admin) y un panel de administración para el equipo de Hilvana cloud. |
+| **Contenedor propio en el servidor** | El AgentOffice corre en un contenedor dedicado a tu organización, con sus límites (ver «Límites»). Al activarlo o desactivarlo, el Hilvana de tu organización se **recrea** en unos segundos y tus flows siguen intactos. |
+| **Probado de punta a punta** | El ciclo completo (activar, trabajar, dormir, detener y borrar) se prueba antes de cada publicación. |
+
 <a id="requisitos"></a>
 ## Requisitos
 
