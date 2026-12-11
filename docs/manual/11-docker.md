@@ -178,7 +178,8 @@ docker run -d … \
 | 4.23.0 | Scripts JS de las notas ejecutados al Run Flow (web, MCP y CLI; `--skip-info-scripts`), 📌 fijar cajas, Variables usadas en cada caja, tool MCP `tab_close` |
 | 4.24.0 | **Pizarra** estilo Excalidraw sobre el lienzo (`drawings` en el flow), barra lateral de iconos con un panel a la vez, **Guía de nodos**, Ocultar conectores, Maximizar Mermaid, tool MCP `node_add_info` (20 tools) |
 | **5.15.1** | 🛡️ **Sandbox de los scripts de nota en el navegador** + flows de confianza (pregunta antes de ejecutar, chip 🔒/🛡️ en la barra) — [04](04-notas-mermaid-capturas.md#sandbox-y-flows-de-confianza--515); imagen con parches de Alpine y sin `npm` |
-| **6.13.1** (recomendada) | Sin cambios de producto (HI-693, HI-700): pruebas aisladas del sandbox y `FLOW_FORCE_DOCKER=0\|1` para forzar la detección de Docker del AgentOffice nativo. |
+| **6.14.0** (recomendada) | Publica AgentOffice en la nube (HI-498/506/508/509/510/511/529; HI-706): sin cambios en la app; guía de operación en `docs/operacion-ao-cloud.md` y cap. 16. |
+| **6.13.1** | Sin cambios de producto (HI-693, HI-700): pruebas aisladas del sandbox y `FLOW_FORCE_DOCKER=0\|1` para forzar la detección de Docker del AgentOffice nativo. |
 | **6.13.0** | AgentOffice en la nube: documentación consolidada (cap. 16). |
 | **6.12.1** | Conserva las variables de entorno al iniciar una cadena desde un nodo Web automatizado; probado en la interfaz real con Web → Request. |
 | **6.12.0** | Automatización del nodo Web: pasos de navegador, capturas de red/DOM a variables, cámara con clips bajo demanda, Run Flow y CLI con diagnóstico por paso. |

@@ -6,6 +6,8 @@ Documento para el admin del cloud. Qué variables gobiernan los AgentOffice por 
 
 > **Versión 6.13.0 (HI-620, HI-630; variables contrastadas con el código de accounts):** la §8 reúne por épica (HI-498, 506, 508, 509, 510, 511, 529) qué ve y qué opera cada parte; no cambia la app.
 
+> **Versión 6.14.0 (HI-706, alineada con HI-705):** publica las 7 épicas sin cambios de app; la §9 reúne las variables del lado del orquestador, del AgentOffice y del Hilvana de la org.
+
 > Esta guía solo describe; no ejecuta nada. Los comandos son para el VPS (`ssh` del admin) y para nadie más. Nunca pegues valores reales de claves en tickets, chats ni logs.
 
 ## 1. Variables
@@ -197,4 +199,19 @@ Resumen de lo que ya recogen el repo Hilvana (`CLAUDE.md` y `docs/arquitectura-d
 
 Revisado en HI-688 (cap. 16 y esta guía alineados con 6.13.0 y HI-529).
 
-**Pendiente del usuario: tarea «Publicar manual 6.13.0» (no se ha publicado nada).**
+## 9. Variables de las tres partes (6.14.0 · HI-706)
+
+Resumen para no buscar entre secciones. Nunca pongas valores reales aquí ni en tickets.
+
+| Parte | Variable | Para qué |
+|---|---|---|
+| accounts (`.env`) | `ORG_AO_IMAGE`, `AO_CLOUD_MEM`, `AO_CLOUD_CPUS`, `AO_CLOUD_MAX_ACTIVE`, `AO_CLOUD_MAX_AGENTS`, `AO_SECRETS_KEY` | Imagen, límites, cupo y cifrado (§1) |
+| accounts | `AO_LIFECYCLE` (`0` lo desactiva), `AO_HOST_CALLER_IPS` | Ciclo de vida automático y quién puede pedir el token del AO (§5) |
+| orquestador del host | `FLOW_ACCOUNTS_URL`, `ORCHESTRATE_EVERY_MS` (15 s), `ORCHESTRATE_ONCE` | A qué accounts habla, cada cuánto sondea la cola `ao_ops` y pasada única (§5) |
+| contenedor `hilvana-ao-<slug>` | `AO_MODE=cloud`, `AO_TOKEN`, `AO_CLOUD_MAX_AGENTS`, `AO_FLOW_URL` | Los pone el orquestador al crearlo (§3); `AO_TOKEN` va por entorno, nunca en argumentos |
+| AgentOffice (cloud) | `AO_AI_ENV_FILE`, `AO_GIT_SECRETS_DIR` | Rutas bajo `/data` donde se entregan la IA y las credenciales git del cliente (HI-506); en `secrets/` del volumen |
+| Hilvana de la org | `AGENTOFFICE_MANAGED=cloud`, `AGENTOFFICE_URL`, `AGENTOFFICE_TOKEN` | Hilvana usa el AO gestionado: sin instalar ni actualizar (409 `managed-cloud`; 402 `business-required`). Las pone accounts al recrear el Hilvana (HI-508, HI-529) |
+
+Orden del recorrido: HI-498 crea el contenedor → HI-506 le da IA y repos → HI-529 lo ejecuta el orquestador y recrea el Hilvana → HI-508 lo conecta → HI-509 lo muestra en Cuenta y en admin → HI-510 lo prueba en local → HI-511 lo documenta.
+
+**Pendiente del usuario: tarea «Publicar manual 6.14.0» (no se ha publicado nada).**
