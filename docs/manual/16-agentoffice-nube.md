@@ -4,11 +4,11 @@
 >
 > **6.10.0:** esta versión cierra la entrega completa del AgentOffice en la nube: se activa desde tu cuenta, guarda cifradas tu credencial de IA y tus credenciales de repos git (https), trabaja sobre repos remotos (clona, sube las ramas de las tareas y la fusión aprobada), tiene un panel de administración para el equipo de Hilvana cloud, se duerme solo sin tareas y se detiene si la organización deja de ser Business. Al activarlo o desactivarlo, el Hilvana de tu organización se recrea conservando tus flows.
 
-> Revisado para Hilvana **6.13.0** · Texto de la página de tu cuenta ▸ **🏢 AgentOffice en la nube**.
+> Revisado para Hilvana **6.14.0** · Texto de la página de tu cuenta ▸ **🏢 AgentOffice en la nube**.
 >
 > **En 6.13.0 el capítulo cubre todo el AgentOffice en la nube:** activarlo desde Cuenta (solo Business), IA con tu token y repos remotos con credenciales cifradas, pantalla de administración, dormir sin tareas en curso y purga a los 30 días, y los avisos 409 (`managed-cloud`) y 402 (`business-required`).
 
-<!-- HI-669 · épicas del AgentOffice en la nube documentadas aquí: HI-498, HI-506, HI-508, HI-509, HI-510, HI-511, HI-529 -->
+<!-- HI-707 · revisado para 6.14.0 (release de publicación, sin pantallas nuevas). HI-669 · épicas del AgentOffice en la nube documentadas aquí: HI-498, HI-506, HI-508, HI-509, HI-510, HI-511, HI-529 -->
 <!-- Capturas: las pantallas de cuenta y de administración requieren el servidor de cuentas, que el entorno de demo (scripts/manual-capture-env.mjs) no incluye; no se añaden capturas nuevas ni se tocan las existentes. -->
 
 
