@@ -26,7 +26,7 @@ docker run -d \
   -p 9998:3001 \
   -p 1025:1025 \
   --name hilvana \
-  juankanh/hilvana:6.12.1
+  juankanh/hilvana:6.13.1
 ```
 
 - **Web**: http://localhost:9998 — el canvas visual.
@@ -68,8 +68,9 @@ Detalle en [examples/README.md](examples/README.md). *(El tour en .md se abre de
 
 | Versión | Qué trae |
 |---------|----------|
+| **6.13.1** (recomendada) | Sin cambios de producto (HI-693, HI-700): pruebas aisladas del sandbox y `FLOW_FORCE_DOCKER=0\|1` para forzar la detección de Docker del AgentOffice nativo. Incluye la documentación de AgentOffice en la nube de 6.13.0. |
 | **6.13.0** (documentación) | Referencia consolidada de **AgentOffice en la nube** para organizaciones Business: orquestador por org, modo cloud, AO gestionado, pantallas de cuenta y admin, e2e local y Docker por el orquestador del host (HI-620, HI-630, HI-659, HI-668). Incluye lo de 6.10.0 y 6.11.0 (HI-559/563) y AgentOffice 0.3.32 con puerta de entrega (`ENTREGA: COMPLETA\|PARCIAL\|NO HECHA`). No cambia la app: sigue siendo recomendada la 6.12.1. Guía: [`docs/operacion-ao-cloud.md`](docs/operacion-ao-cloud.md). |
-| **6.12.1** (recomendada) | Automatización Web, variables de red/DOM y cámara controlable. Corrige el entorno en cadenas iniciadas desde Web. [Guía](docs/web-automation.md). |
+| **6.12.1** | Automatización Web, variables de red/DOM y cámara controlable. Corrige el entorno en cadenas iniciadas desde Web. [Guía](docs/web-automation.md). |
 | **6.12.0** | Automatización del nodo Web: pasos de navegador, capturas de red/DOM a variables, cámara con clips bajo demanda, Run Flow y CLI con diagnóstico por paso. Guía: [automatización](docs/web-automation.md), [manual 06](docs/manual/06-nodo-web-live.md). |
 | **6.11.0** | Documentación del AgentOffice alojado Business y AgentOffice 0.3.32, con puerta de entrega completa/parcial/no hecha. [Manual 16](docs/manual/16-agentoffice-nube.md). |
 | **6.10.0** | AgentOffice en la nube Business: activación desde la cuenta, credenciales de IA y git cifradas, repos remotos, administración y suspensión sin tareas. [Manual 16](docs/manual/16-agentoffice-nube.md). |
@@ -124,7 +125,7 @@ Detalle en [examples/README.md](examples/README.md). *(El tour en .md se abre de
 Las versiones anteriores (5.20.2 y antes, desde la 4.x) están en la [tabla completa del manual](docs/manual/11-docker.md#versiones).
 
 ```bash
-docker pull juankanh/hilvana:6.12.1
+docker pull juankanh/hilvana:6.13.1
 ```
 
 ## Documentación
